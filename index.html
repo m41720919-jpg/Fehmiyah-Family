@@ -1,191 +1,24 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#64243a">
-<meta name="description" content="فہمیہ فیملی — ہر اُس دل کے لیے جو اپنے رب سے جڑنا چاہے">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
-<title>فہمیہ فیملی | رب سے جڑنے کا سفر</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#64243a"><meta name="description" content="فہمیہ فیملی — رب سے جڑنے کا سفر">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>فہمیہ فیملی</title>
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#home" aria-label="فہمیہ فیملی ہوم">
-    <span class="brand-mark">ف</span>
-    <span><b>فہمیہ فیملی</b><small>علم • ذکر • عمل • اصلاحِ نفس</small></span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-label="مینو کھولیں">☰</button>
-  <nav id="mainNav">
-    <a href="#home" class="nav-link active">ہوم</a>
-    <a href="#journey" class="nav-link">میرا رب سے سفر</a>
-    <a href="#ibadat" class="nav-link">عبادات</a>
-    <a href="#zikr" class="nav-link">ذکر و درود</a>
-    <a href="#duas" class="nav-link">دعاؤں کا خزانہ</a>
-    <a href="#tasks" class="nav-link">نیک اعمال</a>
-    <a href="#muhasaba" class="nav-link">رات کا محاسبہ</a>
-    <a href="#family" class="nav-link">ہماری فیملی</a>
-  </nav>
-</header>
-
+<header class="top"><div class="brand"><div class="mark">ف</div><div><h1>فہمیہ فیملی</h1><p>ہر اُس دل کے لیے جو اپنے رب سے جڑنا چاہے</p></div></div><button id="installBtn" class="ghost" hidden>Install App</button></header>
+<nav class="nav"><a href="#home">گھر</a><a href="#journey">میرا سفر</a><a href="#azkar">اذکار</a><a href="#duas">دعائیں</a><a href="#prayer">نماز</a><a href="#good">نیک اعمال</a><a href="#family">فیملی</a><a href="#account">اکاؤنٹ</a></nav>
 <main>
-<section id="home" class="hero section-wrap">
-  <div class="hero-copy">
-    <span class="eyebrow">ایک خوبصورت روحانی سفر</span>
-    <h1>فہمیہ فیملی</h1>
-    <p class="hero-tag">ہر اُس دل کے لیے جو اپنے رب سے جڑنا چاہے</p>
-    <p class="hero-sub">علم • ذکر • عمل • اصلاحِ نفس</p>
-    <p class="hero-note">چھوٹے چھوٹے نیک قدم، ایک خوبصورت تبدیلی کی طرف۔</p>
-    <a class="primary-btn" href="#journey">اپنا سفر شروع کریں <span>←</span></a>
-  </div>
-  <div class="hero-art" aria-hidden="true">
-    <div class="arch">
-      <div class="moon">☾</div>
-      <div class="star s1">✦</div><div class="star s2">✧</div>
-      <div class="calligraphy">وَقَدْ أَفْلَحَ<br>مَن زَكَّاهَا</div>
-      <div class="art-caption">باطن کی صفائی<br>با عمل پہچان</div>
-    </div>
-  </div>
-</section>
-
-<section class="verse-strip">
-  <p class="arabic">وَقَدْ أَفْلَحَ مَن زَكَّاهَا</p>
-  <p>بے شک وہ کامیاب ہو گیا جس نے اپنے نفس کو پاک کر لیا۔</p>
-  <small>سورۃ الشمس: ۹</small>
-</section>
-
-<section class="section-wrap" id="quick">
-  <div class="section-heading"><span class="eyebrow">آپ کے لیے</span><h2>اپنی منزل منتخب کریں</h2><p>ہر چیز اپنی الگ جگہ پر — آسان اور صاف انداز میں۔</p></div>
-  <div class="quick-grid">
-    <a class="quick-card rose" href="#journey"><span>♡</span><b>میرا رب سے سفر</b><small>روزانہ کی روحانی پیش رفت</small></a>
-    <a class="quick-card gold" href="#ibadat"><span>☾</span><b>عبادات</b><small>نماز کا روزانہ ریکارڈ</small></a>
-    <a class="quick-card green" href="#zikr"><span>۞</span><b>ذکر و درود</b><small>تسبیح اور درود کاؤنٹر</small></a>
-    <a class="quick-card lavender" href="#duas"><span>✧</span><b>دعاؤں کا خزانہ</b><small>منتخب دعائیں اور اذکار</small></a>
-    <a class="quick-card peach" href="#tasks"><span>✓</span><b>روزانہ کے نیک اعمال</b><small>چھوٹے مگر قیمتی کام</small></a>
-    <a class="quick-card blue" href="#muhasaba"><span>☼</span><b>رات کا محاسبہ</b><small>اپنے دن پر غور و فکر</small></a>
-  </div>
-</section>
-
-<section id="journey" class="section-wrap tinted">
-  <div class="section-heading"><span class="eyebrow">میرا ذاتی گوشہ</span><h2>میرا رب سے سفر</h2><p>ہر دن ایک نیا موقع ہے — اپنی نیت تازہ کریں اور ایک چھوٹا سا قدم اٹھائیں۔</p></div>
-  <div class="journey-grid">
-    <div class="panel journey-main">
-      <span class="panel-icon">♡</span><h3>آج کا میرا ارادہ</h3>
-      <p>آج میں اپنے رب سے تعلق بہتر بنانے کے لیے کیا چھوٹا سا قدم اٹھاؤں گی؟</p>
-      <textarea id="intention" placeholder="اپنا ارادہ یہاں لکھیں..."></textarea>
-      <button class="primary-btn" id="saveIntention">ارادہ محفوظ کریں</button>
-      <p class="save-status" id="intentionStatus" aria-live="polite"></p>
-    </div>
-    <div class="panel">
-      <span class="panel-icon">✦</span><h3>آج کی شکرگزاری</h3>
-      <p>آج آپ کس نعمت پر اللہ کا شکر ادا کرنا چاہیں گی؟</p>
-      <textarea id="thanks" placeholder="الحمدللہ، آج میں شکر گزار ہوں کہ..."></textarea>
-      <button class="soft-btn" id="saveThanks">محفوظ کریں</button>
-      <p class="save-status" id="thanksStatus" aria-live="polite"></p>
-    </div>
-  </div>
-  <div class="gentle-note">یاد رکھیں: مستقل مزاجی کا مطلب ہر دن کامل ہونا نہیں، بلکہ دوبارہ اچھا قدم اٹھاتے رہنا ہے۔</div>
-</section>
-
-<section id="ibadat" class="section-wrap">
-  <div class="section-heading"><span class="eyebrow">روزانہ کی عبادت</span><h2>نماز کا ریکارڈ</h2><p>اپنی نمازوں کا ریکارڈ نشان زد کریں۔ ہر دن ایک نئی شروعات ہے۔</p></div>
-  <div class="panel">
-    <div class="date-row"><label for="prayerDate">تاریخ</label><input type="date" id="prayerDate"></div>
-    <div class="prayer-list" id="prayerList">
-      <label class="prayer-item"><span>فجر</span><input type="checkbox" value="Fajr"></label>
-      <label class="prayer-item"><span>ظہر</span><input type="checkbox" value="Zuhr"></label>
-      <label class="prayer-item"><span>عصر</span><input type="checkbox" value="Asr"></label>
-      <label class="prayer-item"><span>مغرب</span><input type="checkbox" value="Maghrib"></label>
-      <label class="prayer-item"><span>عشاء</span><input type="checkbox" value="Isha"></label>
-    </div>
-    <div class="progress-line"><span id="prayerProgress"></span></div>
-    <div class="progress-caption"><b id="prayerCount">0 / 5</b><span>آج کی پیش رفت</span></div>
-    <p class="save-status" id="prayerMessage" aria-live="polite"></p>
-  </div>
-</section>
-
-<section id="zikr" class="section-wrap tinted">
-  <div class="section-heading"><span class="eyebrow">دلوں کا اطمینان</span><h2>ذکر و درود</h2><p>اپنی سہولت سے ذکر منتخب کریں اور کاؤنٹر استعمال کریں۔</p></div>
-  <div class="counter-grid">
-    <article class="counter-card">
-      <span class="counter-label">درودِ پاک</span><div class="arabic">اللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ</div>
-      <div class="count" id="daroodCount">0</div><div class="counter-actions"><button data-counter="darood" class="primary-btn">+ ایک مرتبہ</button><button data-reset="darood" class="text-btn">ری سیٹ</button></div>
-    </article>
-    <article class="counter-card">
-      <span class="counter-label">استغفار</span><div class="arabic">أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ</div>
-      <div class="count" id="istighfarCount">0</div><div class="counter-actions"><button data-counter="istighfar" class="primary-btn">+ ایک مرتبہ</button><button data-reset="istighfar" class="text-btn">ری سیٹ</button></div>
-    </article>
-    <article class="counter-card">
-      <span class="counter-label">میزانِ عمل</span><div class="arabic">سُبْحَانَ اللهِ وَبِحَمْدِهِ</div>
-      <div class="count" id="tasbeehCount">0</div><div class="counter-actions"><button data-counter="tasbeeh" class="primary-btn">+ ایک مرتبہ</button><button data-reset="tasbeeh" class="text-btn">ری سیٹ</button></div>
-    </article>
-  </div>
-  <p class="center-note" id="zikrMessage" aria-live="polite">ہر ذکر ایک خوبصورت یاد دہانی ہے۔</p>
-</section>
-
-<section id="duas" class="section-wrap">
-  <div class="section-heading"><span class="eyebrow">روشنی کے الفاظ</span><h2>دعاؤں کا خزانہ</h2><p>اپنی پسندیدہ دعا محفوظ کریں اور جب چاہیں دوبارہ پڑھیں۔</p></div>
-  <div class="dua-list">
-    <article class="dua-card"><div class="dua-top"><h3>جنت کا خزانہ</h3><button class="fav" data-fav="hawqala" aria-label="پسندیدہ">♡</button></div><p class="arabic">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</p><p class="translation">اللہ کے سوا نہ کسی میں طاقت ہے نہ قوت۔</p></article>
-    <article class="dua-card"><div class="dua-top"><h3>کلمۂ توحید</h3><button class="fav" data-fav="tawheed" aria-label="پسندیدہ">♡</button></div><p class="arabic">لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ</p><p class="translation">اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔</p></article>
-    <article class="dua-card"><div class="dua-top"><h3>دعائے یونسؑ</h3><button class="fav" data-fav="yunus" aria-label="پسندیدہ">♡</button></div><p class="arabic">لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ</p><p class="translation">تیرے سوا کوئی معبود نہیں، تو پاک ہے، بے شک میں ہی قصورواروں میں سے تھا۔</p></article>
-    <article class="dua-card"><div class="dua-top"><h3>علم میں اضافے کی دعا</h3><button class="fav" data-fav="ilm" aria-label="پسندیدہ">♡</button></div><p class="arabic">رَبِّ زِدْنِي عِلْمًا</p><p class="translation">اے میرے رب! میرے علم میں اضافہ فرما۔</p></article>
-  </div>
-  <p class="small-disclaimer">دعاؤں کے ترجمے آسان مفہوم کے طور پر درج ہیں؛ تفصیلی حوالہ درکار ہو تو مستند عالم یا کتاب سے تصدیق کریں۔</p>
-</section>
-
-<section id="tasks" class="section-wrap tinted">
-  <div class="section-heading"><span class="eyebrow">آج کا نیک قدم</span><h2>روزانہ کے نیک اعمال</h2><p>چھوٹے نیک کام بھی محبت، خیر اور اچھے اخلاق کا ذریعہ بنتے ہیں۔</p></div>
-  <div class="panel">
-    <div class="task-list" id="taskList">
-      <label class="task-item"><input type="checkbox" value="kind"> کسی سے نرمی اور اچھے اخلاق سے بات کرنا</label>
-      <label class="task-item"><input type="checkbox" value="help"> کسی کی چھوٹی سی مدد کرنا</label>
-      <label class="task-item"><input type="checkbox" value="thanks"> کسی نعمت پر دل سے شکر ادا کرنا</label>
-    </div>
-    <div class="progress-line"><span id="taskProgress"></span></div>
-    <div class="progress-caption"><b id="taskCount">0 / 3</b><span>آج کے نیک اعمال</span></div>
-    <p class="save-status" id="taskMessage" aria-live="polite"></p>
-  </div>
-</section>
-
-<section id="muhasaba" class="section-wrap">
-  <div class="section-heading"><span class="eyebrow">اپنے دل سے گفتگو</span><h2>رات کا محاسبہ</h2><p>اپنے دن کو نرمی سے یاد کریں۔ یہ تحریر آپ کے اسی براؤزر میں محفوظ ہوگی۔</p></div>
-  <div class="panel muhasaba">
-    <label>آج میں کس بات پر شکر گزار ہوں؟<textarea id="mThanks" placeholder="اپنی شکرگزاری لکھیں..."></textarea></label>
-    <label>آج میرے اخلاق میں کون سی اچھی بات رہی؟<textarea id="mAkhlaq" placeholder="آج کی اچھی کوشش..."></textarea></label>
-    <label>کس بات پر استغفار اور اصلاح کی نیت ہے؟<textarea id="mIstighfar" placeholder="اپنی اصلاح کا ارادہ..."></textarea></label>
-    <label>کل کے لیے میری نیت کیا ہے؟<textarea id="mTomorrow" placeholder="کل کا ایک اچھا قدم..."></textarea></label>
-    <button class="primary-btn" id="saveMuhasaba">آج کا محاسبہ محفوظ کریں</button>
-    <p class="save-status" id="muhasabaStatus" aria-live="polite"></p>
-    <div class="history" id="muhasabaHistory"></div>
-  </div>
-</section>
-
-<section id="family" class="section-wrap tinted">
-  <div class="section-heading"><span class="eyebrow">ہم ایک سفر کے ساتھی</span><h2>ہماری فیملی</h2><p>ایک دوسرے کے لیے دعا، خیرخواہی اور حوصلہ افزائی۔</p></div>
-  <div class="family-stats">
-    <div class="stat"><b id="familyDarood">0</b><span>اس ڈیوائس پر درود</span></div>
-    <div class="stat"><b id="familyZikr">0</b><span>اس ڈیوائس پر اذکار</span></div>
-    <div class="stat"><b id="familyTasks">0</b><span>مکمل نیک اعمال</span></div>
-  </div>
-  <div class="team-card">
-    <div class="team-flower">❋</div>
-    <h3>فہمیہ فیملی کی پہچان</h3>
-    <p><b>بانی و منتظمہ: مہوش مصطفیٰ</b></p>
-    <p class="teacher">🤍 نرگس عطاریہ</p>
-  </div>
-  <p class="small-disclaimer">یہ ابتدائی ذاتی ورژن ہے؛ اعداد و شمار صرف اسی براؤزر/ڈیوائس میں محفوظ ہوتے ہیں، تمام ممبرز کے درمیان ابھی شیئر نہیں ہوتے۔</p>
-</section>
-</main>
-
-<footer>
-  <div class="footer-mark">ف</div><h2>فہمیہ فیملی</h2>
-  <p>ہر اُس دل کے لیے جو اپنے رب سے جڑنا چاہے</p>
-  <small>علم • ذکر • عمل • اصلاحِ نفس</small>
-  <p class="footer-verse">رَبِّ زِدْنِي عِلْمًا</p>
-  <small>اللہ ہمیں علمِ نافع اور عملِ صالح عطا فرمائے۔ آمین</small>
-</footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<section id="home" class="hero"><div class="eyebrow">علم • ذکر • عمل • اصلاحِ نفس</div><h2>وَقَدْ أَفْلَحَ مَن زَكَّاهَا</h2><p class="meaning">اور یقیناً وہ کامیاب ہو گیا جس نے اپنے نفس کو پاک کیا۔</p><small>سورۃ الشمس: ۹</small><p class="lead">اپنے رب سے تعلق مضبوط کرنے کا خوبصورت سفر — ایک قدم، ہر روز۔</p><a class="cta" href="#journey">اپنا سفر شروع کریں</a></section>
+<section id="journey" class="panel"><h2>میرا رب سے سفر</h2><p>آج کی نیت اور شکرگزاری اپنے لیے لکھیں۔ یہ نوٹس اسی ڈیوائس پر محفوظ ہوں گے۔</p><label>آج کی نیت<textarea id="intention" placeholder="آج میں کس نیکی کی کوشش کروں گی؟"></textarea></label><label>آج کی شکرگزاری<textarea id="gratitude" placeholder="آج اللہ کی کون سی نعمت پر شکر ادا کرنا ہے؟"></textarea></label><button id="saveNotes">محفوظ کریں</button><p id="noteMsg" class="hint"></p></section>
+<section id="azkar" class="panel"><h2>اذکار</h2><p>اپنی تسبیح کے لیے ذکر منتخب کریں اور گنتی بڑھائیں۔</p><div id="azkarList" class="items"></div><div class="addrow"><input id="newZikr" placeholder="اپنا ذکر لکھیں"><button id="addZikr">ذکر شامل کریں</button></div></section>
+<section id="duas" class="panel"><h2>دعائیں</h2><div id="duaList" class="items"></div><p class="hint">پسندیدہ دعائیں اس ڈیوائس پر محفوظ رہیں گی۔</p></section>
+<section id="prayer" class="panel"><h2>نماز ٹریکر</h2><div id="prayerList" class="prayers"></div><p id="prayerCount" class="hint"></p></section>
+<section id="good" class="panel"><h2>آج کے نیک اعمال</h2><div id="goodList" class="items"></div></section>
+<section id="family" class="panel"><h2>فہمیہ فیملی</h2><p>سب سے زیادہ فعال تین صالحات کے نام یہاں دکھائے جائیں گے۔ حقیقی مشترکہ رینکنگ صرف اکاؤنٹس اور ڈیٹابیس فعال ہونے کے بعد چلے گی۔</p><div id="topThree" class="leader"><p>اکاؤنٹس فعال ہونے کے بعد ٹاپ 3 ممبرز یہاں نظر آئیں گے۔</p></div><p class="hint">دوسرے ممبرز کی ذاتی معلومات، نماز، اذکار اور محاسبہ نجی رہیں گے۔</p></section>
+<section id="account" class="panel"><h2>اکاؤنٹ / پروفائل</h2><p>رجسٹریشن اور ایڈمن منظوری کا نظام اگلے مرحلے میں محفوظ ڈیٹابیس سے منسلک ہوگا۔</p><div class="notice">فی الحال یہ ڈیزائن اور ذاتی ڈیوائس پر چلنے والا نمونہ ہے۔ ابھی حقیقی اکاؤنٹ، ایڈمن منظوری یا مشترکہ فیملی ڈیٹا فعال نہیں۔</div><label>نام<input id="profileName" placeholder="اپنا نام"></label><button id="saveProfile">پروفائل نام محفوظ کریں</button></section>
+<section class="panel team"><h2>ہماری ٹیم</h2><p><strong>1. بانی و منتظمہ:</strong> مہوش مصطفیٰ 🤍 نرگس عطاریہ</p><p><strong>2. معلمہ:</strong> علیشہ لطیف</p></section>
+<section class="panel motto"><h2>فہمیہ فیملی</h2><p>باطن کی صفائی، باعمل زندگی اور اپنے رب سے مضبوط تعلق کا سفر۔</p></section>
+</main><footer>فہمیہ فیملی • رب سے جڑنے کا سفر</footer><script src="app.js"></script>
 </body></html>

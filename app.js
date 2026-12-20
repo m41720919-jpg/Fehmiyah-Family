@@ -1,40 +1,13 @@
-const $ = (id) => document.getElementById(id);
-const today = () => new Date().toISOString().slice(0,10);
-const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem("ff_"+key)) ?? fallback; } catch { return fallback; } };
-const write = (key, value) => localStorage.setItem("ff_"+key, JSON.stringify(value));
-let toastTimer;
-function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);}
-function getDayData(key){const all=read(key,{});return all[today()]||{};}
-function setDayData(key,data){const all=read(key,{});all[today()]=data;write(key,all);}
-$("menuToggle").addEventListener("click",()=>$("mainNav").classList.toggle("open"));
-document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=> $("mainNav").classList.remove("open")));
-$("intention").value=read("intention","");
-$("thanks").value=read("thanks","");
-$("saveIntention").addEventListener("click",()=>{write("intention",$("intention").value);$("intentionStatus").textContent="آپ کا ارادہ محفوظ ہوگیا۔ اللہ آسانی فرمائے۔";toast("ماشاءاللہ، نیت محفوظ ہوگئی!");});
-$("saveThanks").addEventListener("click",()=>{write("thanks",$("thanks").value);$("thanksStatus").textContent="الحمدللہ! آپ کی شکرگزاری محفوظ ہوگئی۔";toast("الحمدللہ، شکرگزاری محفوظ ہوگئی!");});
-
-const prayerDate=$("prayerDate");prayerDate.value=today();
-function loadPrayers(){const date=prayerDate.value;const all=read("prayers",{});const checked=all[date]||[];document.querySelectorAll("#prayerList input").forEach(i=>i.checked=checked.includes(i.value));updatePrayer();}
-function updatePrayer(){const checks=[...document.querySelectorAll("#prayerList input")];const n=checks.filter(i=>i.checked).length;$("prayerCount").textContent=`${n} / 5`;$("prayerProgress").style.width=(n/5*100)+"%";const all=read("prayers",{});all[prayerDate.value]=checks.filter(i=>i.checked).map(i=>i.value);write("prayers",all);$("prayerMessage").textContent=n===5?"ماشاءاللہ! آج کی پانچوں نمازیں نشان زد ہوگئیں۔ اللہ قبول فرمائے۔":n>0?"الحمدللہ، ہر قدم قیمتی ہے۔":"آج کے لیے نیک نیت کے ساتھ آغاز کریں۔";}
-prayerDate.addEventListener("change",loadPrayers);document.querySelectorAll("#prayerList input").forEach(i=>i.addEventListener("change",updatePrayer));loadPrayers();
-
-const counterKeys=["darood","istighfar","tasbeeh"];
-function renderCounters(){counterKeys.forEach(k=>{const el=$(k==="darood"?"daroodCount":k==="istighfar"?"istighfarCount":"tasbeehCount");el.textContent=read("count_"+k,0);});$("familyDarood").textContent=read("count_darood",0);$("familyZikr").textContent=read("count_istighfar",0)+read("count_tasbeeh",0);const tasks=getDayData("tasks");$("familyTasks").textContent=Object.values(tasks).filter(Boolean).length;}
-document.querySelectorAll("[data-counter]").forEach(btn=>btn.addEventListener("click",()=>{const k=btn.dataset.counter;write("count_"+k,read("count_"+k,0)+1);renderCounters();$("zikrMessage").textContent="ماشاءاللہ! اللہ آپ کے ذکر کو قبول فرمائے۔";}));
-document.querySelectorAll("[data-reset]").forEach(btn=>btn.addEventListener("click",()=>{if(confirm("کیا آپ اس کاؤنٹر کو صفر کرنا چاہتی ہیں؟")){write("count_"+btn.dataset.reset,0);renderCounters();toast("کاؤنٹر ری سیٹ ہوگیا۔");}}));
-renderCounters();
-
-const favs=read("favs",[]);function renderFavs(){document.querySelectorAll("[data-fav]").forEach(b=>{const yes=favs.includes(b.dataset.fav);b.classList.toggle("selected",yes);b.textContent=yes?"♥":"♡";});}
-document.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.fav;const idx=favs.indexOf(k);if(idx>=0)favs.splice(idx,1);else favs.push(k);write("favs",favs);renderFavs();toast(idx>=0?"پسندیدہ فہرست سے ہٹا دیا گیا۔":"دعا پسندیدہ فہرست میں شامل ہوگئی۔");}));renderFavs();
-
-const taskInputs=[...document.querySelectorAll("#taskList input")];
-function loadTasks(){const data=getDayData("tasks");taskInputs.forEach(i=>{i.checked=!!data[i.value];i.closest("label").classList.toggle("done",i.checked);});updateTasks();}
-function updateTasks(){const data={};taskInputs.forEach(i=>{data[i.value]=i.checked;i.closest("label").classList.toggle("done",i.checked);});setDayData("tasks",data);const n=taskInputs.filter(i=>i.checked).length;$("taskCount").textContent=`${n} / 3`;$("taskProgress").style.width=(n/3*100)+"%";$("taskMessage").textContent=n===3?"ماشاءاللہ! آج کے تمام نیک اعمال مکمل ہوئے۔ اللہ قبول فرمائے۔":n>0?"بہت خوب! ایک اچھا قدم بھی قیمتی ہے۔":"آہستہ آہستہ، اپنی سہولت سے آغاز کریں۔";renderCounters();}
-taskInputs.forEach(i=>i.addEventListener("change",()=>{updateTasks();if(i.checked)toast("ماشاءاللہ! اللہ آپ کو استقامت دے۔");}));loadTasks();
-
-const muFields=["mThanks","mAkhlaq","mIstighfar","mTomorrow"];
-function renderHistory(){const entries=read("muhasaba",[]);$("muhasabaHistory").innerHTML=entries.length?'<h3>پچھلے محاسبے</h3>'+entries.slice().reverse().slice(0,7).map(e=>`<div class="history-entry"><b>${e.date}</b><br>${[e.mThanks,e.mAkhlaq,e.mIstighfar,e.mTomorrow].filter(Boolean).join(" • ")||"محاسبہ محفوظ کیا گیا۔"}</div>`).join(""):"";}
-$("saveMuhasaba").addEventListener("click",()=>{const entries=read("muhasaba",[]);const entry={date:today()};muFields.forEach(k=>entry[k]=$(k).value.trim());const idx=entries.findIndex(e=>e.date===today());if(idx>=0)entries[idx]=entry;else entries.push(entry);write("muhasaba",entries);$("muhasabaStatus").textContent="آپ کا محاسبہ اسی ڈیوائس میں محفوظ ہوگیا۔ اللہ آپ کے سفر میں آسانی فرمائے۔";renderHistory();toast("آپ کی تحریر محفوظ ہوگئی۔");});renderHistory();
-
-document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav-link").forEach(x=>x.classList.remove("active"));a.classList.add("active");}));
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const seedZ=[["استغفار","أَسْتَغْفِرُ اللهَ رَبِّيْ مِنْ كُلِّ ذَنْبٍ وَأَتُوْبُ إِلَيْهِ"],["میزانِ عمل","سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ"],["جنت کا خزانہ","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ"],["توحید","لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"],["تسبیحِ فاطمہ","سُبْحَانَ اللهِ • الْحَمْدُ لِلَّهِ • اللهُ أَكْبَرُ"]];
+const seedD=[["دعائے یونسؑ","لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ"],["ربنا آتنا","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"],["علم میں اضافہ","رَبِّ زِدْنِي عِلْمًا"],["دلوں کی ثابت قدمی","يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ"],["والدین کے لیے","رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا"]];
+let zikrs=read("ff_z",seedZ.map((x,i)=>({name:x[0],text:x[1],count:0,id:i})));
+function renderZ(){ $("azkarList").innerHTML="";zikrs.forEach((z,i)=>{let d=document.createElement("div");d.className="item";d.innerHTML=`<div><b>${z.name}</b><div class="arabic">${z.text}</div><small>گنتی: ${z.count}</small></div><button data-i="${i}">+ ایک مرتبہ</button>`;$("azkarList").append(d)});$("azkarList").querySelectorAll("button").forEach(b=>b.onclick=()=>{zikrs[+b.dataset.i].count++;write("ff_z",zikrs);renderZ()})}
+renderZ();$("addZikr").onclick=()=>{let v=$("newZikr").value.trim();if(!v)return;zikrs.push({name:v,text:v,count:0,id:Date.now()});write("ff_z",zikrs);$("newZikr").value="";renderZ()};
+$("duaList").innerHTML=seedD.map((d,i)=>`<div class="item"><div><b>${d[0]}</b><div class="arabic">${d[1]}</div></div><button data-i="${i}">♡ پسندیدہ</button></div>`).join("");let fav=read("ff_fav",[]);$("duaList").querySelectorAll("button").forEach(b=>{let i=+b.dataset.i;b.textContent=fav.includes(i)?"♥ پسندیدہ":"♡ پسندیدہ";b.onclick=()=>{fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];write("ff_fav",fav);b.textContent=fav.includes(i)?"♥ پسندیدہ":"♡ پسندیدہ"}});
+const prayers=["فجر","ظہر","عصر","مغرب","عشاء"],done=read("ff_p",{});$("prayerList").innerHTML=prayers.map(p=>`<label class="prayer"><input type="checkbox" data-p="${p}" ${done[p]?"checked":""}> ${p}</label>`).join("");function pc(){let n=prayers.filter(p=>done[p]).length;$("prayerCount").textContent=`آج کی نمازیں: ${n} / 5`};$("prayerList").querySelectorAll("input").forEach(c=>c.onchange=()=>{done[c.dataset.p]=c.checked;write("ff_p",done);pc()});pc();
+let tasks=read("ff_tasks",["والدین سے اچھے انداز میں بات کرنا","کسی کی مدد کرنا","اللہ کی نعمت پر شکر ادا کرنا","غیبت سے بچنے کی کوشش کرنا"]);$("goodList").innerHTML=tasks.map((t,i)=>`<label class="prayer"><input type="checkbox" data-t="${i}"> ${t}</label>`).join("");
+$("saveNotes").onclick=()=>{write("ff_notes",{intention:$("intention").value,gratitude:$("gratitude").value});$("noteMsg").textContent="آپ کے نوٹس اسی ڈیوائس پر محفوظ ہوگئے۔"};let notes=read("ff_notes",{});$("intention").value=notes.intention||"";$("gratitude").value=notes.gratitude||"";
+$("saveProfile").onclick=()=>{write("ff_profile",$("profileName").value.trim());alert("نام اسی ڈیوائس پر محفوظ ہوگیا۔ حقیقی اکاؤنٹ ابھی فعال نہیں۔")};$("profileName").value=read("ff_profile","");

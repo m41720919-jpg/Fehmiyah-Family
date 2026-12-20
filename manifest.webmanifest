@@ -1,18 +1,1 @@
-{
-  "name": "Fehmiyah Family",
-  "short_name": "Fehmiyah",
-  "lang": "ur",
-  "dir": "rtl",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#faf6ef",
-  "theme_color": "#64243a",
-  "icons": [
-    {
-      "src": "assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Fehmiyah Family","short_name":"Fehmiyah","start_url":"./","display":"standalone","background_color":"#faf6ef","theme_color":"#64243a","icons":[{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml"}]}
